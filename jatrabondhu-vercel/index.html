@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>যাত্রাবন্ধু | Jatrabondhu — Private Car Rental & Travel Service</title>
+  <meta name="description" content="যাত্রাবন্ধু (Jatrabondhu) — আপনার যাত্রায়, আমরা পাশে। পরিবার, এয়ারপোর্ট ট্রান্সফার, কর্পোরেট ও দূরপাল্লার ভ্রমণের জন্য বিশ্বস্ত প্রাইভেট কার রেন্টাল।" />
+
+  <!-- Fonts: Hind Siliguri (Bengali) & Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#123D32',
+            natural: '#2E7157',
+            gold: '#C9A45C',
+            cream: '#F8F6EF',
+            charcoal: '#242B28',
+            muted: '#737B75',
+            borderlight: '#E7E8DF'
+          },
+          fontFamily: {
+            bn: ['Hind Siliguri', 'sans-serif'],
+            en: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F8F6EF;
+      color: #242B28;
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+    }
+    body.lang-en {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+    }
+    .page-section { display: none; }
+    .page-section.active { display: block; animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-shadow {
+      box-shadow: 0 8px 30px rgba(18, 61, 50, 0.08);
+    }
+    select, input, textarea {
+      transition: all 0.2s ease;
+    }
+    select:focus, input:focus, textarea:focus {
+      box-shadow: 0 0 0 3px rgba(46, 113, 87, 0.15);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest selection:text-white">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-borderlight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left group">
+        <div class="w-10 h-10 rounded-xl bg-forest text-gold flex items-center justify-center shadow-sm">
+          <i data-lucide="car" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="block text-lg font-bold leading-tight text-forest" data-i18n="brandName">যাত্রাবন্ধু</span>
+          <span class="block text-[11px] font-medium tracking-wider text-muted uppercase">Jatrabondhu</span>
+        </div>
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
+        <button onclick="navigate('home')" class="nav-link text-charcoal hover:text-forest transition" data-page="home" data-i18n="navHome">হোম</button>
+        <button onclick="navigate('services')" class="nav-link text-charcoal hover:text-forest transition" data-page="services" data-i18n="navServices">আমাদের সার্ভিস</button>
+        <button onclick="navigate('vehicles')" class="nav-link text-charcoal hover:text-forest transition" data-page="vehicles" data-i18n="navVehicles">আমাদের গাড়ি</button>
+        <button onclick="navigate('destinations')" class="nav-link text-charcoal hover:text-forest transition" data-page="destinations" data-i18n="navDestinations">গন্তব্যসমূহ</button>
+        <button onclick="navigate('about')" class="nav-link text-charcoal hover:text-forest transition" data-page="about" data-i18n="navAbout">আমাদের সম্পর্কে</button>
+        <button onclick="navigate('contact')" class="nav-link text-charcoal hover:text-forest transition" data-page="contact" data-i18n="navContact">যোগাযোগ</button>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center bg-cream border border-borderlight rounded-lg p-0.5 text-xs font-semibold">
+          <button id="btn-bn" onclick="setLanguage('bn')" class="px-2.5 py-1 rounded-md transition">বাংলা</button>
+          <button id="btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md transition">EN</button>
+        </div>
+        <a id="header-whatsapp" href="#" target="_blank" rel="noopener"
+           class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-borderlight text-natural hover:bg-forest hover:text-white transition"
+           title="WhatsApp: 01864229143">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+        </a>
+        <button onclick="scrollToBooking()"
+                class="hidden sm:inline-flex items-center gap-2 bg-forest hover:bg-natural text-white text-sm font-semibold px-4 py-2 rounded-xl transition">
+          <span data-i18n="ctaBookCar">গাড়ি বুক করুন</span>
+        </button>
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg border border-borderlight text-forest">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-borderlight px-4 py-4 space-y-2">
+      <button onclick="navigate('home'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-cream text-sm font-medium" data-i18n="navHome">হোম</button>
+      <button onclick="navigate('services'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-cream text-sm font-medium" data-i18n="navServices">আমাদের সার্ভিস</button>
+      <button onclick="navigate('vehicles'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-cream text-sm font-medium" data-i18n="navVehicles">আমাদের গাড়ি</button>
+      <button onclick="navigate('destinations'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-cream text-sm font-medium" data-i18n="navDestinations">গন্তব্যসমূহ</button>
+      <button onclick="navigate('about'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-cream text-sm font-medium" data-i18n="navAbout">আমাদের সম্পর্কে</button>
+      <button onclick="navigate('contact'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-cream text-sm font-medium" data-i18n="navContact">যোগাযোগ</button>
+      <div class="pt-2 border-t border-borderlight flex gap-2">
+        <a id="mobile-whatsapp" href="#" target="_blank" rel="noopener" class="flex-1 text-center border border-forest text-forest font-semibold py-2.5 rounded-xl text-sm">WhatsApp</a>
+        <button onclick="scrollToBooking(); toggleMobileMenu()" class="flex-1 bg-forest text-white font-semibold py-2.5 rounded-xl text-sm" data-i18n="ctaBookCar">গাড়ি বুক করুন</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <section id="page-home" class="page-section active">
+
+      <!-- Section 1: Hero with Real Vehicle Photo -->
+      <div class="relative bg-forest text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold/40 text-gold text-xs font-medium">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span data-i18n="tagline">আপনার যাত্রায়, আমরা পাশে।</span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-bold leading-tight tracking-tight" data-i18n="heroTitle">
+                আপনার প্রতিটি যাত্রায়, পাশে আছে যাত্রাবন্ধু।
+              </h1>
+              <p class="text-base sm:text-lg text-cream/85 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+                পরিবার, ব্যক্তিগত ভ্রমণ, এয়ারপোর্ট ট্রান্সফার কিংবা কর্পোরেট যাতায়াত—নিরাপদ ও স্বাচ্ছন্দ্যময় ভ্রমণের জন্য আমাদের সঙ্গে থাকুন।
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="scrollToBooking()" class="bg-gold hover:bg-amber-500 text-forest font-bold px-6 py-3 rounded-xl transition inline-flex items-center gap-2">
+                  <span data-i18n="ctaBookCar">গাড়ি বুক করুন</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button onclick="navigate('services')" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3 rounded-xl transition" data-i18n="ctaExploreServices">
+                  আমাদের সার্ভিস দেখুন
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="lg:col-span-6">
+              <div class="rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-forest/40">
+                <img src="images/car-hero.jpg" alt="Toyota Corolla X on Bangladesh Highway" class="w-full h-64 sm:h-80 lg:h-[340px] object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Booking Widget (Division → Thana/Area Cascading Dropdowns) -->
+      <div id="booking-section" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+        <div class="bg-white rounded-3xl border border-borderlight card-shadow p-6 sm:p-8">
+          <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-forest" data-i18n="bookingHeading">যাত্রার তথ্য দিন</h2>
+              <p class="text-sm text-muted" data-i18n="bookingSub">প্রথমে বিভাগ ও তারপর থানা/এলাকা নির্বাচন করুন। জমা দিলে আমরা WhatsApp বা ফোনে যোগাযোগ করবো।</p>
+            </div>
+            <a href="tel:01864229143" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-forest bg-cream border border-borderlight px-4 py-2 rounded-xl hover:bg-gold/20 transition">
+              <i data-lucide="phone-call" class="w-4 h-4 text-natural"></i>
+              <span>01864229143</span>
+            </a>
+          </div>
+
+          <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-charcoal mb-1.5" data-i18n="labelName">আপনার নাম *</label>
+                <input id="bk-name" type="text" required class="w-full rounded-xl border border-borderlight bg-cream/40 px-4 py-3 text-sm focus:outline-none focus:border-natural" data-placeholder-bn="পূর্ণ নাম লিখুন" data-placeholder-en="Enter your full name" placeholder="পূর্ণ নাম লিখুন" />
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-charcoal mb-1.5" data-i18n="labelDate">যাত্রার তারিখ *</label>
+                <input id="bk-date" type="date" required class="w-full rounded-xl border border-borderlight bg-cream/40 px-4 py-3 text-sm focus:outline-none focus:border-natural" />
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-charcoal mb-1.5" data-i18n="labelTime">পিকআপ সময় *</label>
+                <input id="bk-time" type="time" required class="w-full rounded-xl border border-borderlight bg-cream/40 px-4 py-3 text-sm focus:outline-none focus:border-natural" />
+              </div>
+            </div>
+
+            <!-- PICKUP: Division -> Thana/Area -->
+            <div class="bg-cream/50 border border-borderlight rounded-2xl p-4 sm:p-5">
+              <p class="text-sm font-bold text-forest mb-3 flex items-center gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4 text-natural"></i>
+                <span data-i18n="pickupSectionTitle">কোথা থেকে উঠবেন? (পিকআপ লোকেশন)</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="labelDivision">বিভাগ *</label>
+                  <select id="bk-pickup-div" required onchange="onDivisionChange('pickup')" class="w-full rounded-xl border border-borderlight bg-white px-4 py-3 text-sm focus:outline-none focus:border-natural cursor-pointer"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="labelThana">জেলা / থানা / এলাকা *</label>
+                  <select id="bk-pickup-thana" required onchange="toggleCustomInput('bk-pickup-thana', 'bk-pickup-custom')" class="w-full rounded-xl border border-borderlight bg-white px-4 py-3 text-sm focus:outline-none focus:border-natural cursor-pointer"></select>
+                  <input id="bk-pickup-custom" type="text" class="hidden mt-2 w-full rounded-xl border border-natural bg-white px-4 py-2.5 text-sm focus:outline-none" data-placeholder-bn="থানা বা এলাকার নাম লিখুন" data-placeholder-en="Type your thana/area" placeholder="থানা বা এলাকার নাম লিখুন" />
+                </div>
+              </div>
+            </div>
+
+            <!-- DESTINATION: Division -> Thana/Area -->
+            <div class="bg-cream/50 border border-borderlight rounded-2xl p-4 sm:p-5">
+              <p class="text-sm font-bold text-forest mb-3 flex items-center gap-2">
+                <i data-lucide="navigation" class="w-4 h-4 text-natural"></i>
+                <span data-i18n="destSectionTitle">কোথায় যাবেন? (গন্তব্য)</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="labelDivision">বিভাগ *</label>
+                  <select id="bk-dest-div" required onchange="onDivisionChange('dest')" class="w-full rounded-xl border border-borderlight bg-white px-4 py-3 text-sm focus:outline-none focus:border-natural cursor-pointer"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="labelThana">জেলা / থানা / এলাকা *</label>
+                  <select id="bk-dest-thana" required onchange="toggleCustomInput('bk-dest-thana', 'bk-dest-custom')" class="w-full rounded-xl border border-borderlight bg-white px-4 py-3 text-sm focus:outline-none focus:border-natural cursor-pointer"></select>
+                  <input id="bk-dest-custom" type="text" class="hidden mt-2 w-full rounded-xl border border-natural bg-white px-4 py-2.5 text-sm focus:outline-none" data-placeholder-bn="গন্তব্যের নাম লিখুন" data-placeholder-en="Type your destination" placeholder="গন্তব্যের নাম লিখুন" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-charcoal mb-1.5" data-i18n="labelTripType">ট্রিপের ধরন *</label>
+                <select id="bk-type" onchange="toggleReturnDate()" class="w-full rounded-xl border border-borderlight bg-cream/40 px-4 py-3 text-sm focus:outline-none focus:border-natural cursor-pointer">
+                  <option value="oneway" data-i18n="tripOneWay">ওয়ান ওয়ে (One Way)</option>
+                  <option value="roundtrip" data-i18n="tripRoundTrip">রাউন্ড ট্রিপ (Round Trip)</option>
+                  <option value="multiday" data-i18n="tripMultiDay">একাধিক দিন (Multiple Days)</option>
+                </select>
+              </div>
+
+              <div id="return-date-wrapper" class="hidden">
+                <label class="block text-sm font-semibold text-charcoal mb-1.5" data-i18n="labelReturnDate">ফেরার তারিখ *</label>
+                <input id="bk-return" type="date" class="w-full rounded-xl border border-borderlight bg-cream/40 px-4 py-3 text-sm focus:outline-none focus:border-natural" />
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-charcoal mb-1.5" data-i18n="labelPassengers">যাত্রী সংখ্যা *</label>
+                <select id="bk-passengers" class="w-full rounded-xl border border-borderlight bg-cream/40 px-4 py-3 text-sm focus:outline-none focus:border-natural cursor-pointer">
+                  <option value="1">1 জন (Person)</option>
+                  <option value="2">2 জন (Persons)</option>
+                  <option value="3" selected>3 জন (Persons)</option>
+                  <option value="4">4 জন (Persons)</option>
+                  <option value="5+">5+ জন (বড় গাড়ি প্রয়োজন)</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2 lg:col-span-1">
+                <label class="block text-sm font-semibold text-charcoal mb-1.5" data-i18n="labelNotes">অতিরিক্ত তথ্য (ঐচ্ছিক)</label>
+                <input id="bk-notes" type="text" class="w-full rounded-xl border border-borderlight bg-cream/40 px-4 py-3 text-sm focus:outline-none focus:border-natural" data-placeholder-bn="যেমন: শিশু সিট / লাগেজ" data-placeholder-en="e.g., extra luggage" placeholder="যেমন: শিশু সিট / লাগেজ" />
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-borderlight">
+              <p class="text-xs text-muted" data-i18n="bookingDisclaimer">
+                * এই ফর্ম জমা দিলে বুকিং স্বয়ংক্রিয়ভাবে নিশ্চিত হয় না; যাচাই শেষে আমরা ভাড়া ও সময় জানাবো।
+              </p>
+              <button type="submit" class="bg-forest hover:bg-natural text-white font-semibold px-8 py-3.5 rounded-xl transition inline-flex items-center justify-center gap-2 shrink-0 shadow-sm">
+                <i data-lucide="search" class="w-4 h-4"></i>
+                <span data-i18n="ctaCheckAvailability">গাড়ি খুঁজুন</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Section 3: Our Services -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="text-2xl sm:text-3xl font-bold text-forest mb-3" data-i18n="servicesHeading">আমাদের সার্ভিসসমূহ</h2>
+          <p class="text-sm sm:text-base text-muted" data-i18n="servicesSub">আপনার প্রতিটি প্রয়োজন অনুযায়ী নির্ভরযোগ্য প্রাইভেট কার সেবা।</p>
+        </div>
+        <div id="home-services-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+
+      <!-- Section 4: Why Choose Us -->
+      <div class="bg-white border-y border-borderlight py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-2xl sm:text-3xl font-bold text-forest mb-3" data-i18n="whyHeading">কেন যাত্রাবন্ধু বেছে নেবেন?</h2>
+          </div>
+          <div id="why-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+
+      <!-- Section 5: Featured Vehicle -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold text-forest mb-3" data-i18n="featuredVehicleHeading">আমাদের বর্তমান গাড়ি</h2>
+          <p class="text-sm text-muted" data-i18n="featuredVehicleSub">ভবিষ্যতে আরও গাড়ি ও পার্টনার ড্রাইভার যুক্ত করা হবে।</p>
+        </div>
+        <div id="featured-vehicle-container"></div>
+      </div>
+
+      <!-- Section 6: Popular Destinations -->
+      <div class="bg-white border-y border-borderlight py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-2xl sm:text-3xl font-bold text-forest mb-3" data-i18n="destHeading">জনপ্রিয় গন্তব্যসমূহ</h2>
+            <p class="text-sm text-muted" data-i18n="destSub">উদাহরণস্বরূপ কিছু জনপ্রিয় ভ্রমণ রুট (প্রাপ্যতা বুকিংয়ের সময় নিশ্চিত করা হবে)।</p>
+          </div>
+          <div id="home-destinations-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+
+      <!-- Section 7: How It Works -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="text-2xl sm:text-3xl font-bold text-forest mb-3" data-i18n="howHeading">যেভাবে বুক করবেন</h2>
+        </div>
+        <div id="how-steps" class="grid md:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- Section 8: Sample Reviews Notice -->
+      <div class="bg-cream border-t border-borderlight py-14">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="inline-block px-3 py-1 rounded-full bg-gold/20 text-forest text-xs font-semibold mb-3" data-i18n="sampleBadge">নমুনা কন্টেন্ট (Sample Placeholder)</span>
+          <h2 class="text-2xl font-bold text-forest mb-3" data-i18n="reviewsHeading">গ্রাহকদের মতামত</h2>
+          <p class="text-sm text-muted max-w-xl mx-auto mb-8" data-i18n="reviewsNote">
+            ব্যবসা চালুর পর প্রকৃত গ্রাহকদের যাচাইকৃত রিভিউ এখানে যুক্ত করা হবে। আমরা কোনো ভুয়া রিভিউ প্রকাশ করি না।
+          </p>
+          <div class="grid md:grid-cols-2 gap-6 text-left">
+            <div class="bg-white rounded-2xl border border-borderlight p-6">
+              <p class="text-sm text-charcoal italic mb-3" data-i18n="sampleReview1">"[নমুনা মতামত] এখান থেকে প্রকৃত গ্রাহকের অভিজ্ঞতা ও রিভিউ যুক্ত করা যাবে।"</p>
+              <p class="text-xs font-semibold text-muted" data-i18n="sampleAuthor1">— গ্রাহকের নাম (নমুনা)</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-borderlight p-6">
+              <p class="text-sm text-charcoal italic mb-3" data-i18n="sampleReview2">"[নমুনা মতামত] পারিবারিক বা কর্পোরেট ভ্রমণের বাস্তব ফিডব্যাক এখানে বসবে।"</p>
+              <p class="text-xs font-semibold text-muted" data-i18n="sampleAuthor2">— গ্রাহকের নাম (নমুনা)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 9: CTA Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="rounded-3xl bg-forest text-white p-8 sm:p-14 text-center space-y-5">
+          <h2 class="text-2xl sm:text-4xl font-bold" data-i18n="ctaBannerTitle">আপনার পরবর্তী যাত্রার পরিকল্পনা শুরু হোক যাত্রাবন্ধুর সঙ্গে।</h2>
+          <button onclick="scrollToBooking()" class="bg-gold hover:bg-amber-500 text-forest font-bold px-8 py-3.5 rounded-xl transition" data-i18n="ctaBannerBtn">
+            আপনার যাত্রা বুক করুন
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES PAGE ==================== -->
+    <section id="page-services" class="page-section py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <h1 class="text-3xl sm:text-4xl font-bold text-forest mb-3" data-i18n="servicesHeading">আমাদের সার্ভিসসমূহ</h1>
+          <p class="text-muted" data-i18n="servicesSub">আপনার প্রতিটি প্রয়োজন অনুযায়ী নির্ভরযোগ্য প্রাইভেট কার সেবা।</p>
+        </div>
+        <div id="all-services-list" class="grid md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VEHICLES PAGE ==================== -->
+    <section id="page-vehicles" class="page-section py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <h1 class="text-3xl sm:text-4xl font-bold text-forest mb-3" data-i18n="navVehicles">আমাদের গাড়ি</h1>
+          <p class="text-muted" data-i18n="featuredVehicleSub">ভবিষ্যতে আরও গাড়ি ও পার্টনার ড্রাইভার যুক্ত করা হবে।</p>
+        </div>
+        <div id="all-vehicles-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== DESTINATIONS PAGE ==================== -->
+    <section id="page-destinations" class="page-section py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <h1 class="text-3xl sm:text-4xl font-bold text-forest mb-3" data-i18n="destHeading">জনপ্রিয় গন্তব্যসমূহ</h1>
+          <p class="text-muted" data-i18n="destSub">উদাহরণস্বরূপ কিছু জনপ্রিয় ভ্রমণ রুট (প্রাপ্যতা বুকিংয়ের সময় নিশ্চিত করা হবে)।</p>
+        </div>
+        <div id="all-destinations-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT PAGE ==================== -->
+    <section id="page-about" class="page-section py-14 sm:py-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-bold text-forest mb-4" data-i18n="navAbout">আমাদের সম্পর্কে</h1>
+          <p class="text-base text-charcoal leading-relaxed" data-i18n="aboutIntro">
+            যাত্রাবন্ধু (Jatrabondhu) একটি বাংলাদেশ-ভিত্তিক প্রাইভেট কার রেন্টাল ও ভ্রমণ সেবা। বর্তমানে একটি Toyota Corolla X দিয়ে শুরু করে ভবিষ্যতে একাধিক গাড়ি ও পার্টনার ড্রাইভারের মাধ্যমে একটি বিশ্বস্ত ভ্রমণ প্ল্যাটফর্ম হিসেবে গড়ে ওঠার লক্ষ্য নিয়ে আমরা কাজ করছি।
+          </p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-borderlight p-6">
+            <h3 class="text-lg font-bold text-forest mb-2" data-i18n="aboutMissionTitle">আমাদের লক্ষ্য (Mission)</h3>
+            <p class="text-sm text-muted leading-relaxed" data-i18n="aboutMissionText">স্বচ্ছ যোগাযোগ, আরামদায়ক যাত্রা এবং আন্তরিক সেবার মাধ্যমে প্রতিটি গ্রাহকের ভ্রমণ অভিজ্ঞতা সহজ ও সুন্দর করা।</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-borderlight p-6">
+            <h3 class="text-lg font-bold text-forest mb-2" data-i18n="aboutVisionTitle">আমাদের ভিশন (Vision)</h3>
+            <p class="text-sm text-muted leading-relaxed" data-i18n="aboutVisionText">পারিবারিক, এয়ারপোর্ট ও কর্পোরেট ভ্রমণের জন্য বাংলাদেশের একটি অন্যতম নির্ভরযোগ্য ও পেশাদার প্রাইভেট কার ব্র্যান্ড হয়ে ওঠা।</p>
+          </div>
+        </div>
+        <div class="pt-4">
+          <button onclick="scrollToBooking()" class="bg-forest hover:bg-natural text-white font-semibold px-6 py-3 rounded-xl transition" data-i18n="ctaBookCar">গাড়ি বুক করুন</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT PAGE ==================== -->
+    <section id="page-contact" class="page-section py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5 space-y-6">
+          <h1 class="text-3xl font-bold text-forest" data-i18n="navContact">যোগাযোগ</h1>
+          <p class="text-sm text-muted" data-i18n="contactSub">যেকোনো প্রশ্ন বা বুকিং সংক্রান্ত তথ্যের জন্য সরাসরি যোগাযোগ করুন।</p>
+          <div class="bg-white rounded-2xl border border-borderlight p-6 space-y-4 text-sm">
+            <div class="flex items-start gap-3">
+              <i data-lucide="phone" class="w-4 h-4 text-natural mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-charcoal" data-i18n="labelPhone">ফোন / হোয়াটসঅ্যাপ</p>
+                <a id="contact-phone" href="tel:01864229143" class="text-forest font-semibold hover:underline"></a>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="mail" class="w-4 h-4 text-natural mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-charcoal" data-i18n="labelEmail">ইমেইল</p>
+                <p id="contact-email" class="text-muted"></p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-4 h-4 text-natural mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-charcoal" data-i18n="labelLocation">লোকেশন</p>
+                <p id="contact-location" class="text-muted"></p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="clock" class="w-4 h-4 text-natural mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-charcoal" data-i18n="labelHours">কর্মঘণ্টা</p>
+                <p id="contact-hours" class="text-muted"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="bg-white rounded-2xl border border-borderlight p-6 sm:p-8 space-y-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1.5" data-i18n="labelName">আপনার নাম *</label>
+              <input id="ct-name" type="text" required class="w-full rounded-xl border border-borderlight bg-cream/40 px-3.5 py-2.5 text-sm focus:outline-none focus:border-natural" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5" data-i18n="labelPhone">ফোন নম্বর *</label>
+              <input id="ct-phone" type="tel" required class="w-full rounded-xl border border-borderlight bg-cream/40 px-3.5 py-2.5 text-sm focus:outline-none focus:border-natural" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5" data-i18n="labelEmailOpt">ইমেইল (ঐচ্ছিক)</label>
+              <input id="ct-email" type="email" class="w-full rounded-xl border border-borderlight bg-cream/40 px-3.5 py-2.5 text-sm focus:outline-none focus:border-natural" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5" data-i18n="labelMessage">বার্তা *</label>
+              <textarea id="ct-message" rows="4" required class="w-full rounded-xl border border-borderlight bg-cream/40 px-3.5 py-2.5 text-sm focus:outline-none focus:border-natural"></textarea>
+            </div>
+            <button type="submit" class="bg-forest hover:bg-natural text-white font-semibold px-6 py-3 rounded-xl transition" data-i18n="ctaSendMessage">বার্তা পাঠান</button>
+            <p id="contact-feedback" class="hidden text-sm font-medium text-natural pt-2"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOOKING CONFIRMATION PAGE ==================== -->
+    <section id="page-confirmation" class="page-section py-14 sm:py-20">
+      <div class="max-w-2xl mx-auto px-4 sm:px-6">
+        <div class="bg-white rounded-3xl border border-borderlight card-shadow p-6 sm:p-10 text-center space-y-6">
+          <div class="w-14 h-14 mx-auto rounded-full bg-natural/15 text-natural flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold text-forest mb-2" data-i18n="confirmHeading">বুকিং অনুরোধ প্রস্তুত!</h1>
+            <p class="text-sm text-muted" data-i18n="confirmNote">
+              নিচের বাটনে ক্লিক করে সরাসরি WhatsApp-এ আপনার বুকিং তথ্য পাঠিয়ে দিন। আমাদের টিম যাচাই শেষে আপনাকে ভাড়া ও সময় জানাবে।
+            </p>
+          </div>
+
+          <div id="confirmation-summary" class="bg-cream rounded-2xl p-5 text-left text-sm space-y-2 border border-borderlight"></div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <a id="confirm-whatsapp-btn" href="#" target="_blank" rel="noopener"
+               class="bg-forest hover:bg-natural text-white font-semibold px-7 py-3.5 rounded-xl inline-flex items-center gap-2 transition shadow-sm">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span data-i18n="ctaSendWhatsApp">WhatsApp-এ পাঠান</span>
+            </a>
+            <button onclick="navigate('home')" class="border border-borderlight hover:bg-cream text-charcoal font-semibold px-6 py-3.5 rounded-xl transition" data-i18n="ctaBackHome">
+              হোমে ফিরে যান
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-forest text-cream/90 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+      <div class="space-y-3">
+        <div class="text-xl font-bold text-white" data-i18n="brandName">যাত্রাবন্ধু</div>
+        <p class="text-xs text-gold" data-i18n="tagline">আপনার যাত্রায়, আমরা পাশে।</p>
+        <p class="text-xs text-cream/70 leading-relaxed" data-i18n="footerDesc">বাংলাদেশের একটি আধুনিক ও নির্ভরযোগ্য প্রাইভেট কার রেন্টাল ও ভ্রমণ সেবা।</p>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold text-white mb-3" data-i18n="footerQuickLinks">দ্রুত লিংক</h4>
+        <ul class="space-y-2 text-xs text-cream/75">
+          <li><button onclick="navigate('home')" class="hover:text-gold transition" data-i18n="navHome">হোম</button></li>
+          <li><button onclick="navigate('services')" class="hover:text-gold transition" data-i18n="navServices">আমাদের সার্ভিস</button></li>
+          <li><button onclick="navigate('vehicles')" class="hover:text-gold transition" data-i18n="navVehicles">আমাদের গাড়ি</button></li>
+          <li><button onclick="navigate('destinations')" class="hover:text-gold transition" data-i18n="navDestinations">গন্তব্যসমূহ</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold text-white mb-3" data-i18n="navContact">যোগাযোগ</h4>
+        <ul class="space-y-2 text-xs text-cream/75">
+          <li>WhatsApp / Phone: <a id="footer-phone" href="tel:01864229143" class="text-gold hover:underline"></a></li>
+          <li id="footer-email"></li>
+          <li>Facebook: <span class="text-cream/60">[Your Facebook Link]</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold text-white mb-3" data-i18n="footerLegal">আইনি তথ্য</h4>
+        <ul class="space-y-2 text-xs text-cream/75">
+          <li>Privacy Policy</li>
+          <li>Terms &amp; Conditions</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-center text-xs text-cream/60">
+      © <span id="year"></span> যাত্রাবন্ধু | Jatrabondhu. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="floating-whatsapp" href="#" target="_blank" rel="noopener"
+     class="fixed bottom-5 right-5 z-40 bg-[#25D366] hover:bg-[#1fb85a] text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition transform hover:scale-105"
+     title="WhatsApp-এ যোগাযোগ করুন">
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </a>
+
+  <script>
+    const CONFIG = {
+      whatsappNumber: "8801864229143",
+      phoneDisplay: "01864229143",
+      emailDisplay: "[আপনার ইমেইল বসান]",
+      locationDisplay: "Dhaka, Bangladesh",
+      hoursDisplay: "[কর্মঘণ্টা বসান]",
+      vehicleSpecs: {
+        name: "Toyota Corolla X (2003)",
+        categoryBn: "প্রাইভেট সেডান",
+        categoryEn: "Private Sedan",
+        passengersBn: "৪ জন যাত্রী",
+        passengersEn: "4 Passengers",
+        luggageBn: "২-৩টি ব্যাগ",
+        luggageEn: "2-3 Bags",
+        acBn: "সুপার কুল এসি",
+        acEn: "Full AC Available"
+      }
+    };
+
+    const BD_LOCATIONS = {
+      dhaka: {
+        bn: "ঢাকা বিভাগ",
+        en: "Dhaka Division",
+        areas: [
+          { bn: "রামপুরা, ঢাকা", en: "Rampura, Dhaka" },
+          { bn: "হযরত শাহজালাল এয়ারপোর্ট", en: "Hazrat Shahjalal Airport" },
+          { bn: "ধানমন্ডি, ঢাকা", en: "Dhanmondi, Dhaka" },
+          { bn: "গুলশান, ঢাকা", en: "Gulshan, Dhaka" },
+          { bn: "বনানী, ঢাকা", en: "Banani, Dhaka" },
+          { bn: "বাড্ডা, ঢাকা", en: "Badda, Dhaka" },
+          { bn: "বসুন্ধরা আবাসিক, ঢাকা", en: "Bashundhara R/A, Dhaka" },
+          { bn: "খিলগাঁও, ঢাকা", en: "Khilgaon, Dhaka" },
+          { bn: "মিরপুর, ঢাকা", en: "Mirpur, Dhaka" },
+          { bn: "উত্তরা, ঢাকা", en: "Uttara, Dhaka" },
+          { bn: "মোহাম্মদপুর, ঢাকা", en: "Mohammadpur, Dhaka" },
+          { bn: "ফার্মগেট / তেজগাঁও, ঢাকা", en: "Farmgate / Tejgaon, Dhaka" },
+          { bn: "মতিঝিল / পল্টন, ঢাকা", en: "Motijheel / Paltan, Dhaka" },
+          { bn: "শাহবাগ / রমনা, ঢাকা", en: "Shahbagh / Ramna, Dhaka" },
+          { bn: "যাত্রাবাড়ী / সায়েদাবাদ, ঢাকা", en: "Jatrabari / Sayedabad, Dhaka" },
+          { bn: "কমলাপুর রেলস্টেশন", en: "Kamalapur Railway Station" },
+          { bn: "কেরানীগঞ্জ", en: "Keraniganj" },
+          { bn: "সাভার / আশুলিয়া", en: "Savar / Ashulia" },
+          { bn: "দোহার / নবাবগঞ্জ", en: "Dohar / Nawabganj" },
+          { bn: "গাজীপুর", en: "Gazipur" },
+          { bn: "টঙ্গী", en: "Tongi" },
+          { bn: "নারায়ণগঞ্জ", en: "Narayanganj" },
+          { bn: "মুন্সীগঞ্জ / মাওয়া", en: "Munshiganj / Mawa" },
+          { bn: "নরসিংদী", en: "Narsingdi" },
+          { bn: "মানিকগঞ্জ", en: "Manikganj" },
+          { bn: "টাঙ্গাইল", en: "Tangail" },
+          { bn: "ফরিদপুর", en: "Faridpur" },
+          { bn: "গোপালগঞ্জ", en: "Gopalganj" },
+          { bn: "মাদারীপুর", en: "Madaripur" },
+          { bn: "শরীয়তপুর", en: "Shariatpur" },
+          { bn: "রাজবাড়ী", en: "Rajbari" },
+          { bn: "কিশোরগঞ্জ", en: "Kishoreganj" }
+        ]
+      },
+      chattogram: {
+        bn: "চট্টগ্রাম বিভাগ",
+        en: "Chattogram Division",
+        areas: [
+          { bn: "চট্টগ্রাম শহর (কোতোয়ালি / পাঁচলাইশ)", en: "Chattogram City" },
+          { bn: "কক্সবাজার সদর", en: "Cox's Bazar Sadar" },
+          { bn: "টেকনাফ / ইনানী", en: "Teknaf / Inani" },
+          { bn: "কুমিল্লা", en: "Cumilla" },
+          { bn: "ফেনী", en: "Feni" },
+          { bn: "নোয়াখালী", en: "Noakhali" },
+          { bn: "লক্ষ্মীপুর", en: "Lakshmipur" },
+          { bn: "চাঁদপুর", en: "Chandpur" },
+          { bn: "ব্রাহ্মণবাড়িয়া", en: "Brahmanbaria" },
+          { bn: "রাঙামাটি", en: "Rangamati" },
+          { bn: "খাগড়াছড়ি / সাজেক", en: "Khagrachhari / Sajek" },
+          { bn: "বান্দরবান", en: "Bandarban" },
+          { bn: "সীতাকুণ্ড / মিরসরাই", en: "Sitakunda / Mirsharai" }
+        ]
+      },
+      sylhet: {
+        bn: "সিলেট বিভাগ",
+        en: "Sylhet Division",
+        areas: [
+          { bn: "সিলেট সদর", en: "Sylhet Sadar" },
+          { bn: "জাফলং / গোয়াইনঘাট", en: "Jaflong / Gowainghat" },
+          { bn: "সাদাপাথর / ভোলাগঞ্জ", en: "Sada Pathor / Bholaganj" },
+          { bn: "মৌলভীবাজার", en: "Moulvibazar" },
+          { bn: "শ্রীমঙ্গল", en: "Sreemangal" },
+          { bn: "হবিগঞ্জ", en: "Habiganj" },
+          { bn: "সুনামগঞ্জ / টাঙ্গুয়ার হাওর", en: "Sunamganj / Tanguar Haor" }
+        ]
+      },
+      rajshahi: {
+        bn: "রাজশাহী বিভাগ",
+        en: "Rajshahi Division",
+        areas: [
+          { bn: "রাজশাহী সদর", en: "Rajshahi Sadar" },
+          { bn: "বগুড়া", en: "Bogura" },
+          { bn: "পাবনা", en: "Pabna" },
+          { bn: "সিরাজগঞ্জ", en: "Sirajganj" },
+          { bn: "নাটোর", en: "Natore" },
+          { bn: "নওগাঁ", en: "Naogaon" },
+          { bn: "চাঁপাইনবাবগঞ্জ", en: "Chapainawabganj" },
+          { bn: "জয়পুরহাট", en: "Joypurhat" }
+        ]
+      },
+      khulna: {
+        bn: "খুলনা বিভাগ",
+        en: "Khulna Division",
+        areas: [
+          { bn: "খুলনা সদর", en: "Khulna Sadar" },
+          { bn: "যশোর", en: "Jashore" },
+          { bn: "কুষ্টিয়া", en: "Kushtia" },
+          { bn: "সাতক্ষীরা", en: "Satkhira" },
+          { bn: "বাগেরহাট", en: "Bagerhat" },
+          { bn: "ঝিনাইদহ", en: "Jhenaidah" },
+          { bn: "মাগুরা", en: "Magura" },
+          { bn: "মেহেরপুর", en: "Meherpur" },
+          { bn: "নড়াইল", en: "Narail" },
+          { bn: "চুয়াডাঙ্গা", en: "Chuadanga" }
+        ]
+      },
+      barishal: {
+        bn: "বরিশাল বিভাগ",
+        en: "Barishal Division",
+        areas: [
+          { bn: "বরিশাল সদর", en: "Barishal Sadar" },
+          { bn: "কুয়াকাটা", en: "Kuakata" },
+          { bn: "পটুয়াখালী", en: "Patuakhali" },
+          { bn: "ভোলা", en: "Bhola" },
+          { bn: "পিরোজপুর", en: "Pirojpur" },
+          { bn: "ঝালকাঠি", en: "Jhalokati" },
+          { bn: "বরগুনা", en: "Barguna" }
+        ]
+      },
+      rangpur: {
+        bn: "রংপুর বিভাগ",
+        en: "Rangpur Division",
+        areas: [
+          { bn: "রংপুর সদর", en: "Rangpur Sadar" },
+          { bn: "দিনাজপুর", en: "Dinajpur" },
+          { bn: "পঞ্চগড় / তেঁতুলিয়া", en: "Panchagarh / Tetulia" },
+          { bn: "ঠাকুরগাঁও", en: "Thakurgaon" },
+          { bn: "নীলফামারী / সৈয়দপুর", en: "Nilphamari / Saidpur" },
+          { bn: "লালমনিরহাট", en: "Lalmonirhat" },
+          { bn: "কুড়িগ্রাম", en: "Kurigram" },
+          { bn: "গাইবান্ধা", en: "Gaibandha" }
+        ]
+      },
+      mymensingh: {
+        bn: "ময়মনসিংহ বিভাগ",
+        en: "Mymensingh Division",
+        areas: [
+          { bn: "ময়মনসিংহ সদর", en: "Mymensingh Sadar" },
+          { bn: "জামালপুর", en: "Jamalpur" },
+          { bn: "নেত্রকোণা", en: "Netrokona" },
+          { bn: "শেরপুর", en: "Sherpur" },
+          { bn: "ভালুকা / ত্রিশাল", en: "Bhaluka / Trishal" }
+        ]
+      }
+    };
+
+    const translations = {
+      bn: {
+        brandName: "যাত্রাবন্ধু",
+        tagline: "আপনার যাত্রায়, আমরা পাশে।",
+        navHome: "হোম",
+        navServices: "আমাদের সার্ভিস",
+        navVehicles: "আমাদের গাড়ি",
+        navDestinations: "গন্তব্যসমূহ",
+        navAbout: "আমাদের সম্পর্কে",
+        navContact: "যোগাযোগ",
+        ctaBookCar: "গাড়ি বুক করুন",
+        ctaExploreServices: "আমাদের সার্ভিস দেখুন",
+        ctaCheckAvailability: "গাড়ি খুঁজুন",
+        ctaSendMessage: "বার্তা পাঠান",
+        ctaSendWhatsApp: "WhatsApp-এ পাঠান",
+        ctaBackHome: "হোমে ফিরে যান",
+        heroTitle: "আপনার প্রতিটি যাত্রায়, পাশে আছে যাত্রাবন্ধু।",
+        heroSubtitle: "পরিবার, ব্যক্তিগত ভ্রমণ, এয়ারপোর্ট ট্রান্সফার কিংবা কর্পোরেট যাতায়াত—নিরাপদ ও স্বাচ্ছন্দ্যময় ভ্রমণের জন্য আমাদের সঙ্গে থাকুন।",
+        bookingHeading: "যাত্রার তথ্য দিন",
+        bookingSub: "প্রথমে বিভাগ ও তারপর থানা/এলাকা নির্বাচন করুন। জমা দিলে আমরা WhatsApp বা ফোনে যোগাযোগ করবো।",
+        pickupSectionTitle: "কোথা থেকে উঠবেন? (পিকআপ লোকেশন)",
+        destSectionTitle: "কোথায় যাবেন? (গন্তব্য)",
+        labelDivision: "বিভাগ *",
+        labelThana: "জেলা / থানা / এলাকা *",
+        labelName: "আপনার নাম *",
+        labelDate: "যাত্রার তারিখ *",
+        labelTime: "পিকআপ সময় *",
+        labelTripType: "ট্রিপের ধরন *",
+        tripOneWay: "ওয়ান ওয়ে (One Way)",
+        tripRoundTrip: "রাউন্ড ট্রিপ (Round Trip)",
+        tripMultiDay: "একাধিক দিন (Multiple Days)",
+        labelReturnDate: "ফেরার তারিখ *",
+        labelPassengers: "যাত্রী সংখ্যা *",
+        labelNotes: "অতিরিক্ত তথ্য (ঐচ্ছিক)",
+        bookingDisclaimer: "* এই ফর্ম জমা দিলে বুকিং স্বয়ংক্রিয়ভাবে নিশ্চিত হয় না; যাচাই শেষে আমরা ভাড়া ও সময় জানাবো।",
+        servicesHeading: "আমাদের সার্ভিসসমূহ",
+        servicesSub: "আপনার প্রতিটি প্রয়োজন অনুযায়ী নির্ভরযোগ্য প্রাইভেট কার সেবা।",
+        whyHeading: "কেন যাত্রাবন্ধু বেছে নেবেন?",
+        featuredVehicleHeading: "আমাদের বর্তমান গাড়ি",
+        featuredVehicleSub: "ভবিষ্যতে আরও গাড়ি ও পার্টনার ড্রাইভার যুক্ত করা হবে।",
+        destHeading: "জনপ্রিয় গন্তব্যসমূহ",
+        destSub: "উদাহরণস্বরূপ কিছু জনপ্রিয় ভ্রমণ রুট (প্রাপ্যতা বুকিংয়ের সময় নিশ্চিত করা হবে)।",
+        howHeading: "যেভাবে বুক করবেন",
+        sampleBadge: "নমুনা কন্টেন্ট (Sample Placeholder)",
+        reviewsHeading: "গ্রাহকদের মতামত",
+        reviewsNote: "ব্যবসা চালুর পর প্রকৃত গ্রাহকদের যাচাইকৃত রিভিউ এখানে যুক্ত করা হবে। আমরা কোনো ভুয়া রিভিউ প্রকাশ করি না।",
+        sampleReview1: "\"[নমুনা মতামত] এখান থেকে প্রকৃত গ্রাহকের অভিজ্ঞতা ও রিভিউ যুক্ত করা যাবে।\"",
+        sampleAuthor1: "— গ্রাহকের নাম (নমুনা)",
+        sampleReview2: "\"[নমুনা মতামত] পারিবারিক বা কর্পোরেট ভ্রমণের বাস্তব ফিডব্যাক এখানে বসবে।\"",
+        sampleAuthor2: "— গ্রাহকের নাম (নমুনা)",
+        ctaBannerTitle: "আপনার পরবর্তী যাত্রার পরিকল্পনা শুরু হোক যাত্রাবন্ধুর সঙ্গে।",
+        ctaBannerBtn: "আপনার যাত্রা বুক করুন",
+        aboutIntro: "যাত্রাবন্ধু (Jatrabondhu) একটি বাংলাদেশ-ভিত্তিক প্রাইভেট কার রেন্টাল ও ভ্রমণ সেবা। বর্তমানে একটি Toyota Corolla X দিয়ে শুরু করে ভবিষ্যতে একাধিক গাড়ি ও পার্টনার ড্রাইভারের মাধ্যমে একটি বিশ্বস্ত ভ্রমণ প্ল্যাটফর্ম হিসেবে গড়ে ওঠার লক্ষ্য নিয়ে আমরা কাজ করছি।",
+        aboutMissionTitle: "আমাদের লক্ষ্য (Mission)",
+        aboutMissionText: "স্বচ্ছ যোগাযোগ, আরামদায়ক যাত্রা এবং আন্তরিক সেবার মাধ্যমে প্রতিটি গ্রাহকের ভ্রমণ অভিজ্ঞতা সহজ ও সুন্দর করা।",
+        aboutVisionTitle: "আমাদের ভিশন (Vision)",
+        aboutVisionText: "পারিবারিক, এয়ারপোর্ট ও কর্পোরেট ভ্রমণের জন্য বাংলাদেশের একটি অন্যতম নির্ভরযোগ্য ও পেশাদার প্রাইভেট কার ব্র্যান্ড হয়ে ওঠা।",
+        contactSub: "যেকোনো প্রশ্ন বা বুকিং সংক্রান্ত তথ্যের জন্য সরাসরি যোগাযোগ করুন।",
+        labelPhone: "ফোন / হোয়াটসঅ্যাপ",
+        labelEmail: "ইমেইল",
+        labelEmailOpt: "ইমেইল (ঐচ্ছিক)",
+        labelLocation: "লোকেশন",
+        labelHours: "কর্মঘণ্টা",
+        labelMessage: "বার্তা *",
+        confirmHeading: "বুকিং অনুরোধ প্রস্তুত!",
+        confirmNote: "নিচের বাটনে ক্লিক করে সরাসরি WhatsApp-এ আপনার বুকিং তথ্য পাঠিয়ে দিন। আমাদের টিম যাচাই শেষে আপনাকে ভাড়া ও সময় জানাবে।",
+        footerDesc: "বাংলাদেশের একটি আধুনিক ও নির্ভরযোগ্য প্রাইভেট কার রেন্টাল ও ভ্রমণ সেবা।",
+        footerQuickLinks: "দ্রুত লিংক",
+        footerLegal: "আইনি তথ্য",
+        contactSuccess: "ধন্যবাদ! আপনার বার্তাটি গ্রহণ করা হয়েছে (ফ্রন্টএন্ড ডেমো)।"
+      },
+      en: {
+        brandName: "Jatrabondhu",
+        tagline: "By Your Side, Every Journey.",
+        navHome: "Home",
+        navServices: "Our Services",
+        navVehicles: "Our Vehicles",
+        navDestinations: "Destinations",
+        navAbout: "About Us",
+        navContact: "Contact",
+        ctaBookCar: "Book a Car",
+        ctaExploreServices: "Explore Services",
+        ctaCheckAvailability: "Check Availability",
+        ctaSendMessage: "Send Message",
+        ctaSendWhatsApp: "Send via WhatsApp",
+        ctaBackHome: "Back to Home",
+        heroTitle: "Every Journey Feels Better with Jatrabondhu.",
+        heroSubtitle: "From family trips and airport transfers to corporate travel, enjoy a comfortable and reliable journey with Jatrabondhu.",
+        bookingHeading: "Share Your Journey",
+        bookingSub: "Select Division first, then Thana/Area. We will contact you via WhatsApp or phone.",
+        pickupSectionTitle: "Pickup Location",
+        destSectionTitle: "Destination",
+        labelDivision: "Division *",
+        labelThana: "District / Thana / Area *",
+        labelName: "Full Name *",
+        labelDate: "Journey Date *",
+        labelTime: "Pickup Time *",
+        labelTripType: "Trip Type *",
+        tripOneWay: "One Way",
+        tripRoundTrip: "Round Trip",
+        tripMultiDay: "Multiple Days",
+        labelReturnDate: "Return Date *",
+        labelPassengers: "Number of Passengers *",
+        labelNotes: "Additional Requirements (optional)",
+        bookingDisclaimer: "* Submitting this form does not automatically confirm availability or final pricing.",
+        servicesHeading: "Our Services",
+        servicesSub: "Reliable private car services tailored for every travel need.",
+        whyHeading: "Why Choose Jatrabondhu?",
+        featuredVehicleHeading: "Featured Vehicle",
+        featuredVehicleSub: "Designed to add more vehicles and partner drivers as we grow.",
+        destHeading: "Popular Destinations",
+        destSub: "Example travel destinations across Bangladesh (availability confirmed upon booking).",
+        howHeading: "How It Works",
+        sampleBadge: "Sample Placeholder",
+        reviewsHeading: "Customer Reviews",
+        reviewsNote: "Genuine verified reviews will be added after launch. We never publish fabricated reviews.",
+        sampleReview1: "\"[Sample placeholder] Genuine customer feedback will be placed here.\"",
+        sampleAuthor1: "— Customer Name (Sample)",
+        sampleReview2: "\"[Sample placeholder] Real experiences from family or corporate trips.\"",
+        sampleAuthor2: "— Customer Name (Sample)",
+        ctaBannerTitle: "Your Next Journey Starts with Jatrabondhu.",
+        ctaBannerBtn: "Book Your Journey",
+        aboutIntro: "Jatrabondhu is a Bangladesh-based private car rental and travel service. Starting with a Toyota Corolla X, our goal is to grow into a trusted platform with multiple vehicles and partner drivers.",
+        aboutMissionTitle: "Our Mission",
+        aboutMissionText: "To make every journey comfortable and hassle-free through transparent communication and sincere service.",
+        aboutVisionTitle: "Our Vision",
+        aboutVisionText: "To become a trusted private car brand in Bangladesh for family, airport, and corporate travel.",
+        contactSub: "Reach out directly for any questions or booking inquiries.",
+        labelPhone: "Phone / WhatsApp",
+        labelEmail: "Email",
+        labelEmailOpt: "Email (optional)",
+        labelLocation: "Location",
+        labelHours: "Business Hours",
+        labelMessage: "Message *",
+        confirmHeading: "Booking Request Ready!",
+        confirmNote: "Click the button below to send your booking details directly on WhatsApp. Our team will confirm availability and fare.",
+        footerDesc: "A modern and reliable private car rental and travel service in Bangladesh.",
+        footerQuickLinks: "Quick Links",
+        footerLegal: "Legal",
+        contactSuccess: "Thank you! Your message has been recorded (frontend demo)."
+      }
+    };
+
+    const SERVICES_DATA = [
+      { icon: "users", image: "", bn: "পারিবারিক ও ব্যক্তিগত ভ্রমণ", en: "Family & Personal Travel", dBn: "পরিবারের ভ্রমণ ও ব্যক্তিগত কাজের জন্য আরামদায়ক প্রাইভেট কার।", dEn: "Comfortable private car journeys for family outings and personal travel." },
+      { icon: "plane", image: "images/car-airport.jpg", bn: "এয়ারপোর্ট ট্রান্সফার", en: "Airport Transfer", dBn: "সুবিধাজনক এয়ারপোর্ট পিকআপ ও ড্রপ-অফ সেবা।", dEn: "Convenient pickup and drop-off services for airport journeys." },
+      { icon: "briefcase", image: "", bn: "কর্পোরেট ট্রাভেল", en: "Corporate Travel", dBn: "ব্যবসায়িক মিটিং ও অফিসিয়াল যাতায়াতের জন্য নির্ভরযোগ্য সেবা।", dEn: "Reliable transportation for business meetings and office travel." },
+      { icon: "map", image: "", bn: "আউটস্টেশন ও দূরপাল্লার ভ্রমণ", en: "Outstation & Long-Distance", dBn: "এক শহর থেকে অন্য শহরে নিরাপদ ও স্বাচ্ছন্দ্যময় ভ্রমণ।", dEn: "Comfortable private car travel between cities across Bangladesh." }
+    ];
+
+    const WHY_DATA = [
+      { bn: "আরামদায়ক প্রাইভেট ভ্রমণ", en: "Comfortable Private Travel" },
+      { bn: "পেশাদার ও দায়িত্বশীল চালক", en: "Professional & Responsible Drivers" },
+      { bn: "স্বচ্ছ বুকিং যোগাযোগ", en: "Transparent Booking Communication" },
+      { bn: "নমনীয় ভ্রমণ ব্যবস্থা", en: "Flexible Travel Arrangements" },
+      { bn: "ব্যক্তিগতকৃত গ্রাহক সেবা", en: "Personalised Customer Support" },
+      { bn: "সহজ বুকিং প্রক্রিয়া", en: "Convenient Booking Process" }
+    ];
+
+    const DESTINATIONS = [
+      { divKey: "dhaka", nameBn: "ঢাকা শহর", nameEn: "Dhaka City", dBn: "সিটি রাইড ও এয়ারপোর্ট ট্রান্সফার", dEn: "City rides & airport transfers" },
+      { divKey: "chattogram", nameBn: "কক্সবাজার সদর", nameEn: "Cox's Bazar Sadar", dBn: "সমুদ্র সৈকতে পারিবারিক ভ্রমণ", dEn: "Coastal family getaways" },
+      { divKey: "sylhet", nameBn: "সিলেট সদর", nameEn: "Sylhet Sadar", dBn: "চা বাগান ও প্রকৃতির সান্নিধ্যে", dEn: "Tea gardens & nature trips" },
+      { divKey: "chattogram", nameBn: "চট্টগ্রাম শহর (কোতোয়ালি / পাঁচলাইশ)", nameEn: "Chattogram City", dBn: "ব্যবসায়িক ও ব্যক্তিগত সফর", dEn: "Business & personal journeys" },
+      { divKey: "chattogram", nameBn: "খাগড়াছড়ি / সাজেক", nameEn: "Khagrachhari / Sajek", dBn: "পাহাড়ি ভ্রমণ পরিকল্পনা", dEn: "Hill tract travel planning" },
+      { divKey: "rajshahi", nameBn: "রাজশাহী সদর", nameEn: "Rajshahi Sadar", dBn: "শান্তিপূর্ণ দীর্ঘ দূরত্বের যাত্রা", dEn: "Comfortable long-distance trips" }
+    ];
+
+    const HOW_STEPS = [
+      { num: "01", bn: "যাত্রার তথ্য দিন", en: "Share Your Journey", dBn: "বিভাগ ও থানা নির্বাচন করে তারিখ দিন।", dEn: "Select division, thana and travel date." },
+      { num: "02", bn: "বুকিং নিশ্চিত করুন", en: "Confirm Your Booking", dBn: "আমাদের টিম ভাড়া ও প্রাপ্যতা নিয়ে যোগাযোগ করবে।", dEn: "Our team contacts you to discuss availability and pricing." },
+      { num: "03", bn: "যাত্রা উপভোগ করুন", en: "Enjoy Your Journey", dBn: "নিশ্চিত হওয়ার পর স্বাচ্ছন্দ্যে ভ্রমণ করুন।", dEn: "Confirm your trip and travel comfortably." }
+    ];
+
+    let currentLang = localStorage.getItem("jb_lang") || "bn";
+    let currentPage = "home";
+    let lastBooking = null;
+
+    function populateDivisionSelects() {
+      const isBn = currentLang === "bn";
+      ["bk-pickup-div", "bk-dest-div"].forEach(id => {
+        const el = document.getElementById(id);
+        const prev = el.value;
+        el.innerHTML = `<option value="">${isBn ? "বিভাগ নির্বাচন করুন" : "Select Division"}</option>` +
+          Object.entries(BD_LOCATIONS).map(([key, obj]) =>
+            `<option value="${key}">${isBn ? obj.bn : obj.en}</option>`
+          ).join("");
+        if (prev) el.value = prev;
+      });
+      onDivisionChange("pickup", true);
+      onDivisionChange("dest", true);
+    }
+
+    function onDivisionChange(prefix, preserve = false) {
+      const isBn = currentLang === "bn";
+      const divKey = document.getElementById(`bk-${prefix}-div`).value;
+      const thanaSelect = document.getElementById(`bk-${prefix}-thana`);
+      const prevThana = preserve ? thanaSelect.value : "";
+
+      if (!divKey || !BD_LOCATIONS[divKey]) {
+        thanaSelect.innerHTML = `<option value="">${isBn ? "আগে বিভাগ নির্বাচন করুন" : "Select Division first"}</option>`;
+        return;
+      }
+
+      const list = BD_LOCATIONS[divKey].areas;
+      thanaSelect.innerHTML = `<option value="">${isBn ? "জেলা / থানা / এলাকা নির্বাচন করুন" : "Select District / Thana / Area"}</option>` +
+        list.map(a => `<option value="${isBn ? a.bn : a.en}">${isBn ? a.bn : a.en}</option>`).join("") +
+        `<option value="other">${isBn ? "অন্যান্য (নিজে লিখুন...)" : "Other (Type manually...)"}</option>`;
+
+      if (prevThana) thanaSelect.value = prevThana;
+      toggleCustomInput(`bk-${prefix}-thana`, `bk-${prefix}-custom`);
+    }
+
+    function toggleCustomInput(selectId, inputId) {
+      const sel = document.getElementById(selectId);
+      const inp = document.getElementById(inputId);
+      if (sel.value === "other") {
+        inp.classList.remove("hidden");
+        inp.required = true;
+      } else {
+        inp.classList.add("hidden");
+        inp.required = false;
+      }
+    }
+
+    function navigate(page) {
+      currentPage = page;
+      document.querySelectorAll(".page-section").forEach(el => el.classList.remove("active"));
+      const target = document.getElementById(`page-${page}`);
+      if (target) target.classList.add("active");
+      document.querySelectorAll(".nav-link").forEach(btn => {
+        btn.classList.toggle("text-forest", btn.dataset.page === page);
+        btn.classList.toggle("font-bold", btn.dataset.page === page);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scrollToBooking() {
+      if (currentPage !== "home") {
+        navigate("home");
+        setTimeout(() => {
+          document.getElementById("booking-section").scrollIntoView({ behavior: "smooth" });
+        }, 120);
+      } else {
+        document.getElementById("booking-section").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+
+    function toggleReturnDate() {
+      const val = document.getElementById("bk-type").value;
+      const wrap = document.getElementById("return-date-wrapper");
+      const ret = document.getElementById("bk-return");
+      if (val === "roundtrip" || val === "multiday") {
+        wrap.classList.remove("hidden");
+        ret.required = true;
+      } else {
+        wrap.classList.add("hidden");
+        ret.required = false;
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("jb_lang", lang);
+      document.documentElement.lang = lang;
+      document.body.classList.toggle("lang-en", lang === "en");
+
+      document.getElementById("btn-bn").className = lang === "bn"
+        ? "px-2.5 py-1 rounded-md bg-forest text-white transition"
+        : "px-2.5 py-1 rounded-md text-charcoal transition";
+      document.getElementById("btn-en").className = lang === "en"
+        ? "px-2.5 py-1 rounded-md bg-forest text-white transition"
+        : "px-2.5 py-1 rounded-md text-charcoal transition";
+
+      const dict = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-placeholder-bn]").forEach(el => {
+        el.placeholder = lang === "bn" ? el.dataset.placeholderBn : el.dataset.placeholderEn;
+      });
+
+      populateDivisionSelects();
+      renderDynamicSections();
+      if (lastBooking) renderConfirmation(lastBooking);
+      lucide.createIcons();
+    }
+
+    function renderVehicleCard() {
+      const v = CONFIG.vehicleSpecs;
+      const isBn = currentLang === "bn";
+      return `
+        <div class="bg-white rounded-3xl border border-borderlight card-shadow overflow-hidden grid lg:grid-cols-12">
+          <div class="lg:col-span-6 bg-cream overflow-hidden min-h-[280px] border-b lg:border-b-0 lg:border-r border-borderlight">
+            <img src="images/car-vehicle.jpg" alt="Toyota Corolla X" class="w-full h-full object-cover" />
+          </div>
+          <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-forest/10 text-forest text-xs font-semibold mb-3">${isBn ? v.categoryBn : v.categoryEn}</span>
+              <h3 class="text-2xl font-bold text-forest mb-4">${v.name}</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="bg-cream/60 rounded-xl p-3 border border-borderlight">
+                  <span class="block text-xs text-muted">${isBn ? "যাত্রী ধারণক্ষমতা" : "Passenger Capacity"}</span>
+                  <span class="font-semibold text-charcoal">${isBn ? v.passengersBn : v.passengersEn}</span>
+                </div>
+                <div class="bg-cream/60 rounded-xl p-3 border border-borderlight">
+                  <span class="block text-xs text-muted">${isBn ? "লাগেজ ধারণক্ষমতা" : "Luggage Capacity"}</span>
+                  <span class="font-semibold text-charcoal">${isBn ? v.luggageBn : v.luggageEn}</span>
+                </div>
+                <div class="bg-cream/60 rounded-xl p-3 border border-borderlight sm:col-span-2">
+                  <span class="block text-xs text-muted">${isBn ? "এসি সুবিধা" : "AC Availability"}</span>
+                  <span class="font-semibold text-charcoal">${isBn ? v.acBn : v.acEn}</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="scrollToBooking()" class="w-full sm:w-auto bg-forest hover:bg-natural text-white font-semibold px-6 py-3 rounded-xl transition">
+              ${isBn ? "এই গাড়িটি বুক করুন" : "Book This Car"}
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function renderDynamicSections() {
+      const isBn = currentLang === "bn";
+
+      const sHtml = SERVICES_DATA.map(s => `
+        <div class="bg-white rounded-2xl border border-borderlight overflow-hidden flex flex-col justify-between hover:border-natural transition">
+          ${s.image ? `<img src="${s.image}" alt="${isBn ? s.bn : s.en}" class="w-full h-36 object-cover border-b border-borderlight" />` : ""}
+          <div class="p-6 flex flex-col justify-between flex-1">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-forest/10 text-forest flex items-center justify-center mb-4">
+                <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-lg font-bold text-forest mb-2">${isBn ? s.bn : s.en}</h3>
+              <p class="text-sm text-muted leading-relaxed mb-4">${isBn ? s.dBn : s.dEn}</p>
+            </div>
+            <button onclick="scrollToBooking()" class="text-sm font-semibold text-natural hover:text-forest inline-flex items-center gap-1">
+              <span>${isBn ? "বুকিং অনুরোধ" : "Explore Service"}</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>`).join("");
+      document.getElementById("home-services-grid").innerHTML = sHtml;
+      document.getElementById("all-services-list").innerHTML = sHtml;
+
+      document.getElementById("why-grid").innerHTML = WHY_DATA.map(w => `
+        <div class="flex items-center gap-3 bg-cream/60 rounded-2xl border border-borderlight p-4">
+          <div class="w-8 h-8 rounded-lg bg-forest text-gold flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-4 h-4"></i>
+          </div>
+          <span class="text-sm font-semibold text-charcoal">${isBn ? w.bn : w.en}</span>
+        </div>`).join("");
+
+      const vCard = renderVehicleCard();
+      document.getElementById("featured-vehicle-container").innerHTML = vCard;
+      document.getElementById("all-vehicles-container").innerHTML = vCard;
+
+      const dHtml = DESTINATIONS.map(d => `
+        <div class="bg-cream/50 rounded-2xl border border-borderlight p-6 flex flex-col justify-between hover:border-natural transition">
+          <div>
+            <div class="flex items-center gap-2 text-natural mb-2">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              <span class="text-xs font-semibold uppercase tracking-wide">Bangladesh</span>
+            </div>
+            <h3 class="text-xl font-bold text-forest mb-1">${isBn ? d.nameBn : d.nameEn}</h3>
+            <p class="text-sm text-muted mb-5">${isBn ? d.dBn : d.dEn}</p>
+          </div>
+          <button onclick="planTripTo('${d.divKey}', '${isBn ? d.nameBn : d.nameEn}')" class="text-sm font-semibold text-forest hover:text-natural inline-flex items-center gap-1">
+            <span>${isBn ? "ভ্রমণ পরিকল্পনা করুন" : "Plan Your Trip"}</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>`).join("");
+      document.getElementById("home-destinations-grid").innerHTML = dHtml;
+      document.getElementById("all-destinations-grid").innerHTML = dHtml;
+
+      document.getElementById("how-steps").innerHTML = HOW_STEPS.map(h => `
+        <div class="bg-white rounded-2xl border border-borderlight p-6">
+          <span class="text-2xl font-bold text-gold">${h.num}</span>
+          <h3 class="text-lg font-bold text-forest mt-2 mb-1">${isBn ? h.bn : h.en}</h3>
+          <p class="text-sm text-muted">${isBn ? h.dBn : h.dEn}</p>
+        </div>`).join("");
+    }
+
+    function planTripTo(divKey, thanaName) {
+      document.getElementById("bk-dest-div").value = divKey;
+      onDivisionChange("dest");
+      const thanaSel = document.getElementById("bk-dest-thana");
+      const found = Array.from(thanaSel.options).some(opt => opt.value === thanaName);
+      if (found) {
+        thanaSel.value = thanaName;
+        toggleCustomInput("bk-dest-thana", "bk-dest-custom");
+      }
+      scrollToBooking();
+    }
+
+    function buildWhatsAppUrl(data) {
+      const msg = currentLang === "bn"
+        ? `হ্যালো যাত্রাবন্ধু, আমি একটি গাড়ি বুক করতে চাই।\nনাম: ${data.name}\nপিকআপ: ${data.pickup}\nগন্তব্য: ${data.destination}\nতারিখ: ${data.date} (${data.time})\nট্রিপ: ${data.type}${data.returnDate ? "\nফেরার তারিখ: " + data.returnDate : ""}\nযাত্রী: ${data.passengers}${data.notes ? "\nনোট: " + data.notes : ""}`
+        : `Hello Jatrabondhu, I would like to request a car.\nName: ${data.name}\nPickup: ${data.pickup}\nDestination: ${data.destination}\nDate: ${data.date} (${data.time})\nTrip: ${data.type}${data.returnDate ? "\nReturn Date: " + data.returnDate : ""}\nPassengers: ${data.passengers}${data.notes ? "\nNotes: " + data.notes : ""}`;
+      return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderConfirmation(data) {
+      const isBn = currentLang === "bn";
+      document.getElementById("confirmation-summary").innerHTML = `
+        <div><strong>${isBn ? "নাম:" : "Name:"}</strong> ${data.name}</div>
+        <div><strong>${isBn ? "পিকআপ:" : "Pickup:"}</strong> ${data.pickup}</div>
+        <div><strong>${isBn ? "গন্তব্য:" : "Destination:"}</strong> ${data.destination}</div>
+        <div><strong>${isBn ? "তারিখ ও সময়:" : "Date & Time:"}</strong> ${data.date} | ${data.time}</div>
+        <div><strong>${isBn ? "ট্রিপের ধরন:" : "Trip Type:"}</strong> ${data.type}</div>
+        ${data.returnDate ? `<div><strong>${isBn ? "ফেরার তারিখ:" : "Return Date:"}</strong> ${data.returnDate}</div>` : ""}
+        <div><strong>${isBn ? "যাত্রী সংখ্যা:" : "Passengers:"}</strong> ${data.passengers}</div>
+        ${data.notes ? `<div><strong>${isBn ? "অতিরিক্ত তথ্য:" : "Notes:"}</strong> ${data.notes}</div>` : ""}
+      `;
+      document.getElementById("confirm-whatsapp-btn").href = buildWhatsAppUrl(data);
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const pDivKey = document.getElementById("bk-pickup-div").value;
+      const dDivKey = document.getElementById("bk-dest-div").value;
+      const pDivName = BD_LOCATIONS[pDivKey] ? (currentLang === "bn" ? BD_LOCATIONS[pDivKey].bn : BD_LOCATIONS[pDivKey].en) : "";
+      const dDivName = BD_LOCATIONS[dDivKey] ? (currentLang === "bn" ? BD_LOCATIONS[dDivKey].bn : BD_LOCATIONS[dDivKey].en) : "";
+
+      const pThanaSel = document.getElementById("bk-pickup-thana").value;
+      const dThanaSel = document.getElementById("bk-dest-thana").value;
+      const pArea = pThanaSel === "other" ? document.getElementById("bk-pickup-custom").value.trim() : pThanaSel;
+      const dArea = dThanaSel === "other" ? document.getElementById("bk-dest-custom").value.trim() : dThanaSel;
+
+      lastBooking = {
+        name: document.getElementById("bk-name").value.trim(),
+        pickup: `${pArea} (${pDivName})`,
+        destination: `${dArea} (${dDivName})`,
+        date: document.getElementById("bk-date").value,
+        time: document.getElementById("bk-time").value,
+        type: document.getElementById("bk-type").options[document.getElementById("bk-type").selectedIndex].text,
+        returnDate: document.getElementById("bk-return").value,
+        passengers: document.getElementById("bk-passengers").value,
+        notes: document.getElementById("bk-notes").value.trim()
+      };
+      renderConfirmation(lastBooking);
+      navigate("confirmation");
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const fb = document.getElementById("contact-feedback");
+      fb.textContent = translations[currentLang].contactSuccess;
+      fb.classList.remove("hidden");
+      e.target.reset();
+    }
+
+    const waBase = `https://wa.me/${CONFIG.whatsappNumber}`;
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("contact-phone").textContent = CONFIG.phoneDisplay;
+    document.getElementById("contact-email").textContent = CONFIG.emailDisplay;
+    document.getElementById("contact-location").textContent = CONFIG.locationDisplay;
+    document.getElementById("contact-hours").textContent = CONFIG.hoursDisplay;
+    document.getElementById("footer-phone").textContent = CONFIG.phoneDisplay;
+    document.getElementById("footer-email").textContent = CONFIG.emailDisplay;
+    document.getElementById("header-whatsapp").href = waBase;
+    document.getElementById("mobile-whatsapp").href = waBase;
+    document.getElementById("floating-whatsapp").href = waBase;
+
+    setLanguage(currentLang);
+  </script>
+</body>
+</html>
